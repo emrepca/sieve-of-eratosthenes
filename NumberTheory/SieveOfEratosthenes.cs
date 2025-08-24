@@ -4,6 +4,56 @@ public static class SieveOfEratosthenes
 {
     public static IEnumerable<int> GetPrimeNumbersSequentialAlgorithm(int n)
     {
+        if (n < 1)
+        {
+            throw new ArgumentOutOfRangeException(nameof(n), "The value must be greater than or equal to 1.");
+        }
+
+        return GetPrimeNumbersSequentialAlgorithmIterator(n);
+    }
+
+    public static IEnumerable<int> GetPrimeNumbersModifiedSequentialAlgorithm(int n)
+    {
+        if (n < 1)
+        {
+            throw new ArgumentOutOfRangeException(nameof(n), "The value must be greater than or equal to 1.");
+        }
+
+        return GetPrimeNumbersModifiedSequentialAlgorithmIterator(n);
+    }
+
+    public static IEnumerable<int> GetPrimeNumbersConcurrentDataDecomposition(int n)
+    {
+        if (n < 1)
+        {
+            throw new ArgumentOutOfRangeException(nameof(n), "The value must be greater than or equal to 1.");
+        }
+
+        return GetPrimeNumbersConcurrentDataDecompositionIterator(n);
+    }
+
+    public static IEnumerable<int> GetPrimeNumbersConcurrentBasicPrimesDecomposition(int n)
+    {
+        if (n < 1)
+        {
+            throw new ArgumentOutOfRangeException(nameof(n), "The value must be greater than or equal to 1.");
+        }
+
+        return GetPrimeNumbersConcurrentBasicPrimesDecompositionIterator(n);
+    }
+
+    public static IEnumerable<int> GetPrimeNumbersConcurrentWithThreadPool(int n)
+    {
+        if (n < 1)
+        {
+            throw new ArgumentOutOfRangeException(nameof(n), "The value must be greater than or equal to 1.");
+        }
+
+        return GetPrimeNumbersConcurrentWithThreadPoolIterator(n);
+    }
+
+    private static IEnumerable<int> GetPrimeNumbersSequentialAlgorithmIterator(int n)
+    {
         if (n == 1)
         {
             yield break;
@@ -33,7 +83,7 @@ public static class SieveOfEratosthenes
         }
     }
 
-    public static IEnumerable<int> GetPrimeNumbersModifiedSequentialAlgorithm(int n)
+    private static IEnumerable<int> GetPrimeNumbersModifiedSequentialAlgorithmIterator(int n)
     {
         if (n == 1)
         {
@@ -76,7 +126,7 @@ public static class SieveOfEratosthenes
         }
     }
 
-    public static IEnumerable<int> GetPrimeNumbersConcurrentDataDecomposition(int n)
+    private static IEnumerable<int> GetPrimeNumbersConcurrentDataDecompositionIterator(int n)
     {
         if (n == 1)
         {
@@ -140,7 +190,7 @@ public static class SieveOfEratosthenes
         }
     }
 
-    public static IEnumerable<int> GetPrimeNumbersConcurrentBasicPrimesDecomposition(int n)
+    private static IEnumerable<int> GetPrimeNumbersConcurrentBasicPrimesDecompositionIterator(int n)
     {
         if (n == 1)
         {
@@ -204,7 +254,7 @@ public static class SieveOfEratosthenes
         }
     }
 
-    public static IEnumerable<int> GetPrimeNumbersConcurrentWithThreadPool(int n)
+    private static IEnumerable<int> GetPrimeNumbersConcurrentWithThreadPoolIterator(int n)
     {
         if (n == 1)
         {
